@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Test Cases</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background-color: #f4f4f4; }
+  </style>
+</head>
+<body>
+  <p>The page URL is provided, but no page purpose, requirements, or HTML structure are included. I can’t reliably confirm the page’s controls or expected behavior from the URL alone, so the cases below are a <strong>provisional baseline</strong> for a login page. Please verify them against the page’s actual functionality and business rules.</p>
+<table>
+<thead>
+<tr>
+<th>Test Case ID</th>
+<th>Test Scenario</th>
+<th>Preconditions</th>
+<th>Test Steps</th>
+<th>Expected Result</th>
+<th>Priority (High / Medium / Low)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LOGIN-001</td>
+<td>Load the login page</td>
+<td>Browser has internet access; page is available</td>
+<td>1. Navigate to the supplied URL.</td>
+<td>The page loads over HTTPS without a browser error. Login content and controls are visible and usable.</td>
+<td>High</td>
+</tr>
+<tr>
+<td>LOGIN-002</td>
+<td>Sign in with valid credentials</td>
+<td>A valid, active account is available</td>
+<td>1. Enter the valid user ID and password. 2. Submit the form.</td>
+<td>Authentication succeeds and the user is taken to the expected authenticated page.</td>
+<td>High</td>
+</tr>
+<tr>
+<td>LOGIN-003</td>
+<td>Submit with both fields empty</td>
+<td>Login page is loaded</td>
+<td>1. Leave all credential fields empty. 2. Submit the form.</td>
+<td>Submission is blocked or an appropriate required-field message is shown; no authenticated session is created.</td>
+<td>High</td>
+</tr>
+<tr>
+<td>LOGIN-004</td>
+<td>Submit with user ID empty</td>
+<td>Login page is loaded</td>
+<td>1. Leave the user ID blank. 2. Enter a password. 3. Submit.</td>
+<td>The user ID is identified as required; the form does not authenticate.</td>
+<td>High</td>
+</tr>
+<tr>
+<td>LOGIN-005</td>
+<td>Submit with password empty</td>
+<td>Login page is loaded</td>
+<td>1. Enter a user ID. 2. Leave the password blank. 3. Submit.</td>
+<td>The password is identified as required; the form does not authenticate.</td>
+<td>High</td>
+</tr>
+<tr>
+<td>LOGIN-006</td>
+<td>Sign in with an incorrect password</td>
+<td>A valid account is available</td>
+<td>1. Enter the valid user ID and an incorrect password. 2. Submit.</td>
+<td>Authentication fails; a clear, non-sensitive error is displayed. The user remains unauthenticated.</td>
+<td>High</td>
+</tr>
+<tr>
+<td>LOGIN-007</td>
+<td>Sign in with an unknown user ID</td>
+<td>Login page is loaded</td>
+<td>1. Enter an unregistered user ID and a password. 2. Submit.</td>
+<td>Authentication fails with a suitable message. The response does not unnecessarily reveal whether the account exists.</td>
+<td>High</td>
+</tr>
+<tr>
+<td>LOGIN-008</td>
+<td>Validate user ID whitespace handling</td>
+<td>Login page is loaded</td>
+<td>1. Enter a valid user ID with leading and/or trailing spaces. 2. Enter the correct password. 3. Submit.</td>
+<td>Whitespace is handled according to the documented rule (for example, trimmed or rejected consistently); authentication behavior is clear and safe.</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>LOGIN-009</td>
+<td>Validate password whitespace handling</td>
+<td>A test account with a known password is available</td>
+<td>1. Enter the correct password with an extra leading or trailing space. 2. Submit.</td>
+<td>The password is handled exactly as specified; it is not silently altered unless that behavior is documented.</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>LOGIN-010</td>
+<td>Validate maximum-length inputs</td>
+<td>Login page is loaded</td>
+<td>1. Enter values at the documented maximum lengths. 2. Submit.</td>
+<td>Inputs are accepted or rejected according to defined limits, without layout breakage or unexpected truncation.</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>LOGIN-011</td>
+<td>Validate over-limit inputs</td>
+<td>Login page is loaded</td>
+<td>1. Enter values longer than the documented limits. 2. Submit.</td>
+<td>Excess input is safely rejected or constrained; no crash, unintended authentication, or UI breakage occurs.</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>LOGIN-012</td>
+<td>Submit using the Enter key</td>
+<td>Login page is loaded</td>
+<td>1. Focus a credential field. 2. Enter valid credentials. 3. Press Enter.</td>
+<td>The form submits once and follows the same behavior as activating the submit control.</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>LOGIN-013</td>
+<td>Prevent duplicate submissions</td>
+<td>Login page is loaded; network can be throttled</td>
+<td>1. Enter credentials. 2. Submit repeatedly while the first request is pending.</td>
+<td>Duplicate authentication requests are prevented or safely handled; the page does not create inconsistent state.</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>LOGIN-014</td>
+<td>Verify password masking</td>
+<td>Login page is loaded</td>
+<td>1. Enter a password.</td>
+<td>Password characters are masked by default. Any show/hide control, if present, works and has an accessible name and state.</td>
+<td>High</td>
+</tr>
+<tr>
+<td>LOGIN-015</td>
+<td>Verify forgot-password flow, if available</td>
+<td>Login page is loaded</td>
+<td>1. Activate the forgot-password link or control.</td>
+<td>The user is taken to the expected password-recovery flow; the destination and instructions are usable.</td>
+<td>High</td>
+</tr>
+<tr>
+<td>LOGIN-016</td>
+<td>Verify account lockout or throttling</td>
+<td>A test account and lockout policy are available</td>
+<td>1. Submit invalid credentials repeatedly up to and beyond the configured threshold.</td>
+<td>The configured throttling or lockout behavior is applied. The user receives an appropriate message without exposing sensitive system details.</td>
+<td>High</td>
+</tr>
+<tr>
+<td>LOGIN-017</td>
+<td>Verify session after successful login</td>
+<td>A valid account is available</td>
+<td>1. Sign in successfully. 2. Refresh the authenticated page.</td>
+<td>The session behaves according to policy; the user remains authenticated only for the permitted session duration and conditions.</td>
+<td>High</td>
+</tr>
+<tr>
+<td>LOGIN-018</td>
+<td>Verify logout and browser back behavior</td>
+<td>A valid account is available</td>
+<td>1. Sign in. 2. Log out, if supported. 3. Use the browser Back button.</td>
+<td>Protected content is not available after logout without re-authentication.</td>
+<td>High</td>
+</tr>
+<tr>
+<td>LOGIN-019</td>
+<td>Check for injection in credential fields</td>
+<td>Login page is loaded; use a non-production test environment</td>
+<td>1. Enter common SQL or script-injection strings in each field. 2. Submit.</td>
+<td>Inputs are treated as data; no script executes, query manipulation occurs, or sensitive error details are exposed.</td>
+<td>High</td>
+</tr>
+<tr>
+<td>LOGIN-020</td>
+<td>Validate HTTPS and sensitive-data handling</td>
+<td>Login page is accessible</td>
+<td>1. Inspect the page URL and browser security indicators. 2. Submit test credentials in a non-production environment.</td>
+<td>Credentials are transmitted only over HTTPS. No password is exposed in the URL, page content, or client-side error message.</td>
+<td>High</td>
+</tr>
+<tr>
+<td>LOGIN-021</td>
+<td>Validate keyboard-only navigation</td>
+<td>Login page is loaded</td>
+<td>1. Use Tab and Shift+Tab to move through controls. 2. Use Enter or Space to activate available controls.</td>
+<td>Focus reaches all interactive elements in a logical order, remains visible, and does not become trapped.</td>
+<td>High</td>
+</tr>
+<tr>
+<td>LOGIN-022</td>
+<td>Validate labels and screen-reader names</td>
+<td>Login page is loaded with a screen reader or accessibility inspection tool</td>
+<td>1. Inspect the accessible name and role of each form control, button, link, and message.</td>
+<td>Controls have meaningful accessible names and appropriate roles; required fields and validation messages are programmatically associated where applicable.</td>
+<td>High</td>
+</tr>
+<tr>
+<td>LOGIN-023</td>
+<td>Validate error announcement and focus</td>
+<td>Login page is loaded; invalid credentials can be submitted</td>
+<td>1. Submit invalid or missing credentials. 2. Check focus and screen-reader announcement behavior.</td>
+<td>Errors are perceivable without relying on color alone, are associated with relevant fields where applicable, and are announced or brought into view accessibly.</td>
+<td>High</td>
+</tr>
+<tr>
+<td>LOGIN-024</td>
+<td>Check responsive layout</td>
+<td>Login page is loaded</td>
+<td>1. Test at narrow mobile, tablet, and desktop viewport sizes. 2. Rotate a mobile device, if applicable.</td>
+<td>Content remains readable and usable; controls do not overlap, become clipped, or require unintended horizontal scrolling.</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>LOGIN-025</td>
+<td>Check zoom and text scaling</td>
+<td>Login page is loaded</td>
+<td>1. Increase browser zoom to 200% or use text scaling.</td>
+<td>Form controls and instructions remain available and readable without loss of functionality or content.</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>LOGIN-026</td>
+<td>Check visual consistency and control states</td>
+<td>Login page is loaded</td>
+<td>1. Inspect the initial, focused, populated, submitting, and error states of visible controls.</td>
+<td>Spacing, alignment, typography, and control states are consistent; focus and error states are clearly visible.</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>LOGIN-027</td>
+<td>Handle network failure during submission</td>
+<td>Login page is loaded; network can be interrupted</td>
+<td>1. Enter credentials. 2. Disable or interrupt the network. 3. Submit.</td>
+<td>A clear recoverable error is shown; entered data is handled according to policy, and the page does not falsely indicate successful login.</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>LOGIN-028</td>
+<td>Handle authentication service error</td>
+<td>Login page is loaded; test environment can simulate a server error</td>
+<td>1. Submit credentials while the authentication service returns an error.</td>
+<td>A user-friendly error is displayed; internal stack traces, secrets, and sensitive service details are not exposed.</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>LOGIN-029</td>
+<td>Check browser autofill behavior</td>
+<td>Login page is loaded</td>
+<td>1. Use browser password-manager autofill with a test account. 2. Submit.</td>
+<td>Autofill works as intended without obscuring controls or submitting unexpected values.</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>LOGIN-030</td>
+<td>Verify page behavior across supported browsers</td>
+<td>Supported browsers and versions are available</td>
+<td>1. Open the page in each supported browser. 2. Repeat basic login, validation, and keyboard checks.</td>
+<td>Layout and core behavior are consistent across supported browsers.</td>
+<td>Medium</td>
+</tr>
+</tbody>
+</table>
+<p>To make these cases definitive, provide the page’s intended behavior, field names, validation rules, supported browsers, and any recovery, CAPTCHA, or account-lockout requirements.</p>
+</body>
+</html>
