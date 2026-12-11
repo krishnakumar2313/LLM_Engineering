@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Test Cases</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background-color: #f4f4f4; }
+  </style>
+</head>
+<body>
+  <p>The URL is provided, but no page purpose, requirements, or HTML were included. The test cases below are therefore <strong>preliminary, based on the apparent login-page URL</strong>. Verify the page’s actual fields, labels, and behaviors before execution.</p>
+<table>
+<thead>
+<tr>
+<th>Test Case ID</th>
+<th>Test Scenario</th>
+<th>Preconditions</th>
+<th>Test Steps</th>
+<th>Expected Result</th>
+<th>Priority (High / Medium / Low)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LOGIN-001</td>
+<td>Load the login page</td>
+<td>Browser has internet access</td>
+<td>1. Open the provided URL.</td>
+<td>The page loads over HTTPS without a browser error. Login content and controls are visible.</td>
+<td>High</td>
+</tr>
+<tr>
+<td>LOGIN-002</td>
+<td>Verify page title and identity</td>
+<td>Login page is loaded</td>
+<td>1. Check the browser tab title.<br>2. Check visible branding and page heading.</td>
+<td>The title, branding, and heading identify the intended LIC portal and login page.</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>LOGIN-003</td>
+<td>Verify login form controls</td>
+<td>Login page is loaded</td>
+<td>1. Inspect the form.<br>2. Identify each field, button, link, and any CAPTCHA or verification control.</td>
+<td>All controls required to sign in are present, clearly labeled, and usable.</td>
+<td>High</td>
+</tr>
+<tr>
+<td>LOGIN-004</td>
+<td>Sign in with valid credentials</td>
+<td>A valid, active test account is available</td>
+<td>1. Enter valid credentials.<br>2. Complete any required verification challenge.<br>3. Submit the form.</td>
+<td>Authentication succeeds and the user is taken to the expected authenticated landing page. No credentials are exposed in the URL.</td>
+<td>High</td>
+</tr>
+<tr>
+<td>LOGIN-005</td>
+<td>Submit with all fields empty</td>
+<td>Login page is loaded</td>
+<td>1. Leave all fields blank.<br>2. Submit the form.</td>
+<td>Submission is blocked or rejected with clear, field-specific guidance. No authenticated session is created.</td>
+<td>High</td>
+</tr>
+<tr>
+<td>LOGIN-006</td>
+<td>Submit with one required field empty</td>
+<td>Login page is loaded</td>
+<td>1. Enter a value in one required field only.<br>2. Submit the form.<br>3. Repeat for each required field.</td>
+<td>The form identifies the missing field and does not submit successfully. Existing entries are handled consistently with the product’s security requirements.</td>
+<td>High</td>
+</tr>
+<tr>
+<td>LOGIN-007</td>
+<td>Enter an incorrect password</td>
+<td>A valid account identifier is available</td>
+<td>1. Enter the valid account identifier and an incorrect password.<br>2. Submit the form.</td>
+<td>Sign-in is rejected with a generic, helpful error that does not disclose the correct password or sensitive account details.</td>
+<td>High</td>
+</tr>
+<tr>
+<td>LOGIN-008</td>
+<td>Enter an unregistered account identifier</td>
+<td>Login page is loaded</td>
+<td>1. Enter a syntactically valid but unregistered identifier and a password.<br>2. Submit the form.</td>
+<td>Sign-in is rejected. The response does not unnecessarily reveal whether an account exists.</td>
+<td>High</td>
+</tr>
+<tr>
+<td>LOGIN-009</td>
+<td>Enter malformed account identifier</td>
+<td>Login page is loaded</td>
+<td>1. Enter malformed values appropriate to the identifier field (for example, invalid email or out-of-range number, if applicable).<br>2. Submit the form.</td>
+<td>Invalid input is rejected with clear guidance; the page remains usable and does not crash.</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>LOGIN-010</td>
+<td>Check identifier and password boundaries</td>
+<td>Login page is loaded</td>
+<td>1. Test minimum, maximum, and just-outside-limit input lengths for each field.<br>2. Submit each case.</td>
+<td>Inputs at supported boundaries are handled correctly. Over-limit values are rejected or constrained safely, with no layout break or unhandled error.</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>LOGIN-011</td>
+<td>Handle leading and trailing whitespace</td>
+<td>Login page is loaded</td>
+<td>1. Enter credentials with leading/trailing spaces.<br>2. Submit the form.</td>
+<td>Whitespace is handled according to the field’s documented rules. Password characters are not silently altered unless explicitly intended.</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>LOGIN-012</td>
+<td>Verify password masking and visibility control</td>
+<td>Login page is loaded</td>
+<td>1. Type a password.<br>2. Observe the field.<br>3. If a show/hide control exists, toggle it.</td>
+<td>Password characters are masked by default. Any visibility control works, has an accessible name, and does not change the password value.</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>LOGIN-013</td>
+<td>Prevent duplicate form submissions</td>
+<td>Login page is loaded; network may be slow</td>
+<td>1. Enter credentials.<br>2. Submit repeatedly or double-click the submit button.</td>
+<td>Only one authentication request is processed, or duplicate submissions are safely handled. The user receives a clear loading or result state.</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>LOGIN-014</td>
+<td>Recover from server or network failure</td>
+<td>Login page is loaded</td>
+<td>1. Simulate a failed or timed-out authentication request.<br>2. Submit valid-format credentials.</td>
+<td>A clear, nontechnical error is shown. The page remains responsive, entered data is handled securely, and retry is possible.</td>
+<td>High</td>
+</tr>
+<tr>
+<td>LOGIN-015</td>
+<td>Verify forgot-password flow, if present</td>
+<td>Login page is loaded</td>
+<td>1. Select the password-recovery link.<br>2. Follow the recovery steps using an eligible test account.</td>
+<td>The link opens the intended recovery flow. Instructions and success/error states are clear and do not expose sensitive account information.</td>
+<td>High</td>
+</tr>
+<tr>
+<td>LOGIN-016</td>
+<td>Verify help, registration, and related links, if present</td>
+<td>Login page is loaded</td>
+<td>1. Select each secondary link.<br>2. Confirm its destination and browser behavior.</td>
+<td>Each link opens the correct destination and is clearly distinguished from the sign-in action.</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>LOGIN-017</td>
+<td>Validate error-message behavior</td>
+<td>A failed login or validation error can be triggered</td>
+<td>1. Trigger an error.<br>2. Inspect message wording, location, and persistence.<br>3. Correct the input and resubmit.</td>
+<td>The error is visible, associated with the relevant control where applicable, understandable, and cleared or updated when resolved.</td>
+<td>High</td>
+</tr>
+<tr>
+<td>LOGIN-018</td>
+<td>Verify page rendering at common viewport sizes</td>
+<td>Login page is loaded</td>
+<td>1. View at desktop, tablet, and mobile widths.<br>2. Check the form, buttons, text, and page edges.</td>
+<td>Content remains readable and usable without unintended overlap, clipping, or horizontal scrolling.</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>LOGIN-019</td>
+<td>Verify zoom and text resizing</td>
+<td>Login page is loaded</td>
+<td>1. Zoom to 200%.<br>2. Increase text size using browser accessibility settings.</td>
+<td>Controls and text remain visible and operable. Content reflows without loss of functionality.</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>LOGIN-020</td>
+<td>Navigate the form using a keyboard</td>
+<td>Login page is loaded</td>
+<td>1. Use Tab and Shift+Tab to move through controls.<br>2. Use Enter or Space to activate controls where appropriate.</td>
+<td>Focus order is logical, all interactive elements are reachable, and the focused element has a visible indicator.</td>
+<td>High</td>
+</tr>
+<tr>
+<td>LOGIN-021</td>
+<td>Check screen-reader labels and instructions</td>
+<td>Screen reader is available; login page is loaded</td>
+<td>1. Navigate through the form with a screen reader.<br>2. Inspect fields, buttons, errors, and verification controls.</td>
+<td>Controls have meaningful accessible names and roles. Required fields and validation errors are announced and associated with the relevant fields.</td>
+<td>High</td>
+</tr>
+<tr>
+<td>LOGIN-022</td>
+<td>Verify color contrast and non-color error cues</td>
+<td>Login page is loaded; an error can be triggered</td>
+<td>1. Inspect text, controls, focus indicators, and error states.<br>2. Check contrast using an accessibility tool.</td>
+<td>Text and interactive indicators are distinguishable with adequate contrast. Errors are communicated through text or another non-color cue, not color alone.</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>LOGIN-023</td>
+<td>Check injection and input-handling resilience</td>
+<td>Login page is loaded; use an authorized test environment</td>
+<td>1. Enter harmless test strings containing HTML/script-like characters and SQL-like syntax in each field.<br>2. Submit the form.</td>
+<td>Input is safely handled. No script executes, page content is not injected, and database or application errors are not exposed.</td>
+<td>High</td>
+</tr>
+<tr>
+<td>LOGIN-024</td>
+<td>Check transport security and sensitive-data exposure</td>
+<td>Login page is loaded; browser developer tools are available</td>
+<td>1. Confirm the page uses HTTPS.<br>2. Submit a test login and inspect the URL and browser history.<br>3. Review relevant requests and responses where authorized.</td>
+<td>Credentials are transmitted only over HTTPS and are not placed in URLs, page content, or client-side error messages.</td>
+<td>High</td>
+</tr>
+<tr>
+<td>LOGIN-025</td>
+<td>Verify session behavior after successful login</td>
+<td>A valid test account is available</td>
+<td>1. Sign in successfully.<br>2. Use browser Back and refresh.<br>3. Sign out if the portal provides that control.</td>
+<td>Protected content follows the application’s session rules. Signing out invalidates access as expected; returning to protected content requires authentication when appropriate.</td>
+<td>High</td>
+</tr>
+<tr>
+<td>LOGIN-026</td>
+<td>Verify CAPTCHA or verification challenge, if present</td>
+<td>Login page is loaded and challenge is enabled</td>
+<td>1. Submit without completing the challenge.<br>2. Submit with an incorrect challenge response.<br>3. Complete it correctly and retry.</td>
+<td>Missing or incorrect challenges are rejected with clear guidance; a valid challenge permits the flow to continue. The challenge is accessible or offers an appropriate alternative.</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>LOGIN-027</td>
+<td>Verify browser autofill and password-manager compatibility</td>
+<td>Login page is loaded; test browser supports autofill</td>
+<td>1. Use browser autofill or a password manager.<br>2. Submit the populated form.</td>
+<td>Fields are identified appropriately for autofill, and autofilled values can be reviewed and submitted without breaking the form.</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>LOGIN-028</td>
+<td>Verify refresh and return behavior</td>
+<td>Login page is loaded</td>
+<td>1. Enter form data without submitting.<br>2. Refresh or navigate away and return.</td>
+<td>The page behaves consistently with security expectations. Sensitive fields, especially passwords, are not unexpectedly restored after refresh or navigation.</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>LOGIN-029</td>
+<td>Check browser and device compatibility</td>
+<td>Supported browsers and devices are available</td>
+<td>1. Open the page in each supported browser/device combination.<br>2. Repeat basic form navigation and submission checks.</td>
+<td>The page renders and core login interactions work consistently across supported environments.</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td>LOGIN-030</td>
+<td>Verify page language and content clarity</td>
+<td>Login page is loaded</td>
+<td>1. Inspect field labels, instructions, errors, and button text.<br>2. Check the displayed language and any language selector.</td>
+<td>Content is consistent with the selected language, understandable, and free of visible placeholder or development text.</td>
+<td>Low</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Execution note:</strong> Confirm the actual login fields and any account-recovery, CAPTCHA, language, or accessibility features from the rendered page before treating conditional test cases as applicable.</p>
+</body>
+</html>
